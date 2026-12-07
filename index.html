@@ -38,6 +38,7 @@ header{background:var(--band);color:#fff;padding:18px max(4vw,14px) 22px}
 .tl select option{color:#14213d;background:#fff}
 .ic{width:44px;padding:0;font-size:20px}.ic.off{opacity:.45;text-decoration:line-through}
 #lang{padding:0 10px}
+.emb header{padding:10px 14px}.emb .top h1{display:none}.emb main{padding-top:14px}
 header{position:relative}
 #info{position:absolute;z-index:5;top:calc(100% - 8px);left:50%;transform:translateX(-50%);width:min(92vw,420px);background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:12px 16px;box-shadow:0 10px 30px #0004;font-size:14px;text-align:left}
 #info p{margin:0}
@@ -356,6 +357,8 @@ $('selP').onchange=e=>{cfg.pcs=e.target.value;saveCfg();applyLook()};
 $('selB').onchange=e=>{cfg.brd=e.target.value;saveCfg();applyLook()};
 $('bSnd').onclick=()=>{cfg.snd=!cfg.snd;saveCfg();applyLook();snd('move')};
 $('bTheme').onclick=()=>{cfg.theme=curTheme()==='dark'?'light':'dark';saveCfg();applyLook()};
+const EMB=new URLSearchParams(location.search).has('embed');
+if(EMB){document.documentElement.classList.add('emb');if(parent!==window){const ro2=new ResizeObserver(()=>{try{parent.postMessage({mbH:document.body.offsetHeight},'*')}catch(e){}});ro2.observe(document.body)}}
 const egg7=(el,url)=>{let n=0,t0=0;el.addEventListener('click',()=>{const t=Date.now();n=t-t0<1500?n+1:1;t0=t;
   if(n>=7){n=0;const l=document.createElement('a');l.href=url;l.target='_blank';l.rel='noopener';document.body.appendChild(l);l.click();l.remove()}})};
 egg7(document.querySelector('h1'),'https://ratings.fide.com/profile/2202484');
